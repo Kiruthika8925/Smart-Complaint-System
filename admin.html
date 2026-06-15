@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Smart Complaint Management System</title>
+  
+  <!-- CSS files -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/admin.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="admin-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <a href="index.html" class="logo-section" style="color:#ffffff;">
+          <div class="logo-icon" style="background:#ffffff; color:var(--primary-dark);">SC</div>
+          <div class="logo-text">
+            <h1 style="color:#ffffff; font-size:1.15rem;">Smart Grievance</h1>
+            <span style="color:#94a3b8;">Admin Dashboard</span>
+          </div>
+        </a>
+      </div>
+      
+      <!-- Profile -->
+      <div class="sidebar-profile">
+        <div class="profile-avatar">AO</div>
+        <div class="profile-info">
+          <h4>Amit Officer</h4>
+          <span>Nodal Administrator</span>
+        </div>
+      </div>
+      
+      <!-- Menu Links -->
+      <ul class="sidebar-menu">
+        <li>
+          <span class="sidebar-link active" id="menu-overview" onclick="switchTab('overview')">
+            <i data-lucide="layout-dashboard"></i> Overview
+          </span>
+        </li>
+        <li>
+          <span class="sidebar-link" id="menu-complaints" onclick="switchTab('complaints')">
+            <i data-lucide="list-todo"></i> Manage Complaints
+          </span>
+        </li>
+        <li>
+          <span class="sidebar-link" id="menu-analytics" onclick="switchTab('analytics')">
+            <i data-lucide="bar-chart-3"></i> Detailed Analytics
+          </span>
+        </li>
+      </ul>
+      
+      <!-- Footer logout -->
+      <div class="sidebar-footer">
+        <button class="btn sidebar-btn-logout" id="btnLogout">
+          <i data-lucide="log-out"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="dashboard-main">
+      
+      <!-- Header -->
+      <header class="dashboard-header">
+        <div>
+          <h2>Government Grievance Cell</h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Administrative Action Hub</p>
+        </div>
+        <div class="header-date" id="headerDate">Monday, June 15, 2026</div>
+      </header>
+
+      <!-- Content Workspace -->
+      <div class="dashboard-content">
+        
+        <!-- ================= OVERVIEW TAB ================= -->
+        <div class="dashboard-tab active" id="tab-overview">
+          
+          <!-- Counters Grid -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-info">
+                <h3>Total Complaints</h3>
+                <span class="metric-number" id="metric-total">0</span>
+              </div>
+              <div class="metric-icon m-total"><i data-lucide="folder"></i></div>
+            </div>
+            
+            <div class="metric-card">
+              <div class="metric-info">
+                <h3>Pending (New)</h3>
+                <span class="metric-number" id="metric-pending">0</span>
+              </div>
+              <div class="metric-icon m-pending"><i data-lucide="file-warning"></i></div>
+            </div>
+            
+            <div class="metric-card">
+              <div class="metric-info">
+                <h3>In Progress</h3>
+                <span class="metric-number" id="metric-progress">0</span>
+              </div>
+              <div class="metric-icon m-progress"><i data-lucide="settings"></i></div>
+            </div>
+            
+            <div class="metric-card">
+              <div class="metric-info">
+                <h3>Resolved</h3>
+                <span class="metric-number" id="metric-resolved">0</span>
+              </div>
+              <div class="metric-icon m-resolved"><i data-lucide="check-circle-2"></i></div>
+            </div>
+          </div>
+
+          <!-- Charts Teaser -->
+          <div class="charts-row">
+            <div class="chart-card">
+              <h3>Category-wise Distribution</h3>
+              <div class="chart-wrapper">
+                <canvas id="overviewCategoryChart"></canvas>
+              </div>
+            </div>
+            <div class="chart-card">
+              <h3>Status Ratio</h3>
+              <div class="chart-wrapper">
+                <canvas id="overviewStatusChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Complaints -->
+          <div class="table-card">
+            <div style="padding: 20px; border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center;">
+              <h3 style="font-family: var(--font-display); font-size: 1.1rem; color: var(--primary-dark);">Recent Submissions</h3>
+              <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="switchTab('complaints')">View All</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table-complaints">
+                <thead>
+                  <tr>
+                    <th>Complaint ID</th>
+                    <th>Citizen</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="recentComplaintsBody">
+                  <!-- Loaded dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ================= MANAGE COMPLAINTS TAB ================= -->
+        <div class="dashboard-tab" id="tab-complaints">
+          
+          <!-- Toolbar Card -->
+          <section class="toolbar-card">
+            
+            <div class="search-field">
+              <i data-lucide="search"></i>
+              <input type="text" id="adminSearchInput" class="form-control" placeholder="Search by ID, Citizen Name, or Location...">
+            </div>
+            
+            <div class="filter-dropdown">
+              <select id="filterCategory" class="form-control">
+                <option value="">All Categories</option>
+                <option value="Road">Road</option>
+                <option value="Water Supply">Water Supply</option>
+                <option value="Electricity">Electricity</option>
+                <option value="Sanitation">Sanitation</option>
+                <option value="Public Transport">Public Transport</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            
+            <div class="filter-dropdown">
+              <select id="filterStatus" class="form-control">
+                <option value="">All Statuses</option>
+                <option value="Registered">Registered</option>
+                <option value="Under Review">Under Review</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+
+          </section>
+
+          <!-- Main Manage Table -->
+          <section class="table-card">
+            <div class="table-responsive">
+              <table class="table-complaints">
+                <thead>
+                  <tr>
+                    <th>Complaint ID</th>
+                    <th>Citizen</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminComplaintsTableBody">
+                  <!-- Loaded dynamically -->
+                </tbody>
+              </table>
+            </div>
+            <div id="emptyTableState" class="empty-table-state" style="display: none;">
+              <i data-lucide="folder-search"></i>
+              <h3>No complaints found</h3>
+              <p>Try adjusting your search criteria or filter selections.</p>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ================= DETAILED ANALYTICS TAB ================= -->
+        <div class="dashboard-tab" id="tab-analytics">
+          <div class="charts-row" style="grid-template-columns: 1fr 1fr;">
+            <div class="chart-card">
+              <h3>Detailed Category Statistics</h3>
+              <div class="chart-wrapper" style="height: 320px;">
+                <canvas id="detailedCategoryChart"></canvas>
+              </div>
+            </div>
+            <div class="chart-card">
+              <h3>Status Completion Progress</h3>
+              <div class="chart-wrapper" style="height: 320px;">
+                <canvas id="detailedStatusChart"></canvas>
+              </div>
+            </div>
+          </div>
+          
+          <div class="chart-card">
+            <h3>Key Insights & Performance summary</h3>
+            <div style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">
+              <p style="margin-bottom: 15px;">• <strong>Road Repair</strong> and <strong>Water Supply</strong> categories historically constitute over 50% of the total public grievances logged.</p>
+              <p style="margin-bottom: 15px;">• The average turnaround resolution time is currently <strong>3.4 days</strong>. Public Transport delays are addressed within 48 hours.</p>
+              <p>• Over <strong>85%</strong> of the resolved complaints are backed by photographic field uploads, which are audited by department engineers post-completion.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Complaint View/Edit Detail Modal Overlay -->
+  <div class="admin-modal-overlay" id="detailsModalOverlay">
+    <div class="admin-modal">
+      
+      <div class="modal-header">
+        <h3>Grievance Action Sheet</h3>
+        <button class="btn-close-modal" id="btnCloseModal" title="Close Sheet">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-grid">
+          
+          <!-- Left side details -->
+          <div>
+            <h4 class="modal-section-title">Grievance Metadata</h4>
+            <div class="modal-info-list">
+              <div class="modal-info-row">
+                <span class="modal-info-label">Complaint ID</span>
+                <span class="modal-info-val" id="modal-id" style="font-weight: 700; font-family: monospace;">-</span>
+              </div>
+              <div class="modal-info-row">
+                <span class="modal-info-label">Citizen Name</span>
+                <span class="modal-info-val" id="modal-name">-</span>
+              </div>
+              <div class="modal-info-row">
+                <span class="modal-info-label">Mobile Number</span>
+                <span class="modal-info-val" id="modal-mobile">-</span>
+              </div>
+              <div class="modal-info-row">
+                <span class="modal-info-label">Email Address</span>
+                <span class="modal-info-val" id="modal-email">-</span>
+              </div>
+              <div class="modal-info-row">
+                <span class="modal-info-label">Date Submitted</span>
+                <span class="modal-info-val" id="modal-date">-</span>
+              </div>
+              <div class="modal-info-row">
+                <span class="modal-info-label">Category</span>
+                <span class="modal-info-val" id="modal-category">-</span>
+              </div>
+              <div class="modal-info-row">
+                <span class="modal-info-label">Location</span>
+                <span class="modal-info-val" id="modal-location">-</span>
+              </div>
+              <div class="modal-info-row" style="flex-direction: column; gap: 6px;">
+                <span class="modal-info-label">Full Description</span>
+                <span class="modal-info-val" id="modal-description" style="background: var(--bg-main); padding: 12px; border-radius: var(--radius-sm); border:1px solid var(--border-color); width:100%;"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side status form & file review -->
+          <div>
+            <h4 class="modal-section-title">Visual Evidence</h4>
+            <div id="modalEvidenceContainer" style="margin-bottom: 25px;">
+              <!-- Loaded dynamically -->
+            </div>
+
+            <h4 class="modal-section-title">Department Action</h4>
+            <form id="statusUpdateForm" class="update-status-panel">
+              
+              <div class="form-group" style="margin-bottom: 15px;">
+                <label class="form-label" for="updateStatusSelect">Assign Status</label>
+                <select id="updateStatusSelect" class="form-control" required>
+                  <option value="Registered">Registered</option>
+                  <option value="Under Review">Under Review</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </div>
+              
+              <div class="form-group" style="margin-bottom: 20px;">
+                <label class="form-label" for="updateRemarks">Officer Action Remarks</label>
+                <textarea id="updateRemarks" class="form-control" style="min-height: 80px; font-size: 0.85rem;" placeholder="State comments, inspections details or resolution summary..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <i data-lucide="save"></i> Save Status Update
+              </button>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

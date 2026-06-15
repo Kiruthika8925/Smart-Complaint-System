@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Complaint - Smart Complaint Management System</title>
+  <meta name="description" content="Register your grievance directly. Form includes Name, Mobile, Email, Category, Location, and File Upload options with instant ID generation.">
+  
+  <!-- CSS files -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/form.css">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Top Government Ribbon -->
+  <div class="gov-top-bar">
+    <div class="gov-flag-info">
+      <div class="flag-icon"></div>
+      <span>GOVERNMENT OF INDIA • PUBLIC GRIEVANCE PORTAL</span>
+    </div>
+    <div class="gov-links">
+      <span>Official Portal</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header-portal">
+    <div class="header-container">
+      <a href="index.html" class="logo-section">
+        <div class="logo-icon">SC</div>
+        <div class="logo-text">
+          <h1>Smart Grievance</h1>
+          <span>e-Governance System</span>
+        </div>
+      </a>
+      
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link"><i data-lucide="home"></i> Home</a></li>
+        <li><a href="register.html" class="nav-link active"><i data-lucide="file-plus"></i> Register Complaint</a></li>
+        <li><a href="track.html" class="nav-link"><i data-lucide="search"></i> Track Status</a></li>
+        <li><a href="admin-login.html" class="nav-link nav-cta"><i data-lucide="shield-check"></i> Admin Portal</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <div class="registration-layout">
+      
+      <!-- Left side: Guidelines Panel -->
+      <section class="info-panel">
+        <h3>Citizen Instructions</h3>
+        <ul class="step-card-list">
+          <li class="step-card-item">
+            <div class="step-number">1</div>
+            <div class="step-desc">
+              <h4>Contact Information</h4>
+              <p>Enter your correct name, mobile number, and email. The mobile number is required to receive status updates.</p>
+            </div>
+          </li>
+          <li class="step-card-item">
+            <div class="step-number">2</div>
+            <div class="step-desc">
+              <h4>Category & Location</h4>
+              <p>Select the correct department/category for faster routing. Describe the exact street, landmark, or block.</p>
+            </div>
+          </li>
+          <li class="step-card-item">
+            <div class="step-number">3</div>
+            <div class="step-desc">
+              <h4>Upload Proof</h4>
+              <p>Provide a picture or document of the issue. Submitting visual evidence improves resolution times by 40%.</p>
+            </div>
+          </li>
+          <li class="step-card-item">
+            <div class="step-number">4</div>
+            <div class="step-desc">
+              <h4>Submit & Copy ID</h4>
+              <p>Submit the form and copy the generated Complaint ID. Use the ID on our tracking page to check progress.</p>
+            </div>
+          </li>
+        </ul>
+        
+        <div class="upload-tips">
+          <h4><i data-lucide="info" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle;"></i> File Upload Tips</h4>
+          <ul>
+            <li>Accepted formats: JPG, PNG, PDF</li>
+            <li>Maximum size: 2 MB</li>
+            <li>Ensure image is clear and well-lit</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Right side: Registration Form Card -->
+      <section class="form-card">
+        <h2>Submit Public Grievance</h2>
+        <p>Please fill all the required fields. Your grievance will be processed under standard e-governance guidelines.</p>
+        
+        <form id="complaintForm" novalidate>
+          
+          <!-- Name & Mobile (Side by Side) -->
+          <div class="form-row">
+            <div class="form-group" id="group-name">
+              <label for="citizenName" class="form-label">Citizen Full Name <span>*</span></label>
+              <input type="text" id="citizenName" class="form-control" placeholder="Enter your full name" required>
+              <span class="error-msg">Please enter your full name (at least 3 characters).</span>
+            </div>
+            
+            <div class="form-group" id="group-mobile">
+              <label for="mobileNumber" class="form-label">Mobile Number <span>*</span></label>
+              <input type="tel" id="mobileNumber" class="form-control" placeholder="10-digit mobile number" maxlength="10" required>
+              <span class="error-msg">Please enter a valid 10-digit mobile number.</span>
+            </div>
+          </div>
+
+          <!-- Email & Category (Side by Side) -->
+          <div class="form-row">
+            <div class="form-group" id="group-email">
+              <label for="emailAddress" class="form-label">Email Address <span>*</span></label>
+              <input type="email" id="emailAddress" class="form-control" placeholder="name@example.com" required>
+              <span class="error-msg">Please enter a valid email address.</span>
+            </div>
+            
+            <div class="form-group" id="group-category">
+              <label for="complaintCategory" class="form-label">Complaint Category <span>*</span></label>
+              <select id="complaintCategory" class="form-control" required>
+                <option value="" disabled selected>Select Category</option>
+                <option value="Road">Road (Potholes, Repair)</option>
+                <option value="Water Supply">Water Supply (Leakage, Pressure)</option>
+                <option value="Electricity">Electricity (Fluctuation, Outage)</option>
+                <option value="Sanitation">Sanitation (Garbage, Sewage)</option>
+                <option value="Public Transport">Public Transport (Bus delays, Routes)</option>
+                <option value="Other">Other Issues</option>
+              </select>
+              <span class="error-msg">Please select a complaint category.</span>
+            </div>
+          </div>
+
+          <!-- Complaint Location -->
+          <div class="form-group" id="group-location">
+            <label for="complaintLocation" class="form-label">Complaint Location/Address <span>*</span></label>
+            <input type="text" id="complaintLocation" class="form-control" placeholder="Specific address, lane, landmark, etc." required>
+            <span class="error-msg">Please enter the exact location of the issue.</span>
+          </div>
+
+          <!-- Complaint Description -->
+          <div class="form-group" id="group-description">
+            <label for="complaintDescription" class="form-label">Grievance Description <span>*</span></label>
+            <textarea id="complaintDescription" class="form-control" maxlength="500" placeholder="Provide full details of the problem (maximum 500 characters)..." required></textarea>
+            <span class="char-counter" id="charCounter">0 / 500</span>
+            <span class="error-msg">Please describe your complaint in detail (minimum 15 characters).</span>
+          </div>
+
+          <!-- File Upload drag & drop -->
+          <div class="form-group">
+            <label class="form-label">Upload Evidence / Document <span style="font-weight: normal; color: var(--text-muted);">(Optional)</span></label>
+            
+            <div class="upload-drag-zone" id="uploadZone">
+              <div class="upload-icon"><i data-lucide="cloud-upload"></i></div>
+              <div class="upload-text">Drag & Drop file here or <span style="color: var(--primary-light); text-decoration: underline;">Browse</span></div>
+              <div class="upload-subtext">Supports PNG, JPG, PDF (Max 2MB)</div>
+              <input type="file" id="fileEvidence" class="file-input" accept="image/*,application/pdf">
+            </div>
+            
+            <div id="fileInfoContainer" style="display: none;">
+              <div class="selected-file-info">
+                <div class="file-details">
+                  <i data-lucide="file-text" id="fileTypeIcon"></i>
+                  <div>
+                    <div class="file-name" id="selectedFileName">file_name.jpg</div>
+                    <div class="file-size" id="selectedFileSize">0 KB</div>
+                  </div>
+                </div>
+                <button type="button" class="btn-remove-file" id="btnRemoveFile" title="Remove File">
+                  <i data-lucide="trash-2"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="btnReset"><i data-lucide="rotate-ccw"></i> Reset</button>
+            <button type="submit" class="btn btn-primary" id="btnSubmit"><i data-lucide="send"></i> Submit Grievance</button>
+          </div>
+
+        </form>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Success Modal Overlay -->
+  <div class="modal-overlay" id="successModalOverlay">
+    <div class="success-modal">
+      <div class="success-icon-badge">
+        <i data-lucide="check-circle-2"></i>
+      </div>
+      <h3>Grievance Submitted!</h3>
+      <p>Your complaint has been successfully registered. The administrative department will review it shortly.</p>
+      
+      <div class="complaint-id-box">
+        <div>
+          <span style="font-size: 0.8rem; color: var(--text-muted); display: block; text-align: left; font-weight: 600;">COMPLAINT ID</span>
+          <span class="generated-id" id="modalComplaintId">CMS-2026-12345</span>
+        </div>
+        <button class="btn-copy" id="btnCopyId" title="Copy ID">
+          <i data-lucide="copy"></i>
+        </button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnModalTrack"><i data-lucide="search"></i> Track Status Now</button>
+        <button class="btn btn-secondary" id="btnModalClose"><i data-lucide="plus-circle"></i> File Another Complaint</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-about">
+        <h3>Smart Grievance Portal</h3>
+        <p style="margin-top: 10px; font-size: 0.9rem;">An integrated public service platform enabling citizens to register complaints, track resolution status, and access department analytics. Built for digital transparency and civic responsiveness.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="register.html">Register Grievance</a></li>
+          <li><a href="track.html">Track Complaint</a></li>
+          <li><a href="admin-login.html">Department Login</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Department Contact</h4>
+        <p style="font-size: 0.9rem; margin-top: 10px;">
+          National e-Governance Cell<br>
+          Shastri Bhavan, New Delhi<br>
+          Toll-Free: 1800-111-2233<br>
+          Email: support-grievance@gov.in
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Smart Grievance Management System. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

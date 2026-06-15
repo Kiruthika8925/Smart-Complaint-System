@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Complaint Management System - e-Governance Portal</title>
+  <meta name="description" content="Integrated e-Governance Public Grievance Portal. Register, track, and manage municipal complaints dynamically.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/app.css">
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- SPA Container Grid -->
+  <div class="spa-container" id="spaContainer">
+    
+    <!-- Sidebar Backdrop Overlay (for mobile views) -->
+    <div class="spa-sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="spa-sidebar citizen-mode" id="spaSidebar">
+      <div class="spa-sidebar-brand">
+        <a href="javascript:void(0)" onclick="navigateTo('home')" class="logo-section">
+          <div class="logo-icon">SC</div>
+          <div class="logo-text">
+            <h1>Smart Grievance</h1>
+            <span>e-Gov Portal</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Admin Profile Badge (hidden in citizen mode) -->
+      <div class="spa-sidebar-profile admin-only">
+        <div class="profile-avatar">AO</div>
+        <div class="profile-info">
+          <h4>Amit Officer</h4>
+          <span>Nodal Administrator</span>
+        </div>
+      </div>
+
+      <!-- Dynamic Navigation Menu Links -->
+      <ul class="spa-sidebar-menu">
+        <!-- Citizen Navigation -->
+        <li class="citizen-only">
+          <span class="spa-sidebar-link active" id="nav-home" onclick="navigateTo('home')">
+            <i data-lucide="home"></i> Home
+          </span>
+        </li>
+        <li class="citizen-only">
+          <span class="spa-sidebar-link" id="nav-register" onclick="navigateTo('register')">
+            <i data-lucide="file-plus"></i> File Grievance
+          </span>
+        </li>
+        <li class="citizen-only">
+          <span class="spa-sidebar-link" id="nav-track" onclick="navigateTo('track')">
+            <i data-lucide="search"></i> Track Status
+          </span>
+        </li>
+        <li class="citizen-only">
+          <span class="spa-sidebar-link" id="nav-login" onclick="navigateTo('login')">
+            <i data-lucide="shield-check"></i> Admin Login
+          </span>
+        </li>
+
+        <!-- Admin Navigation -->
+        <li class="admin-only">
+          <span class="spa-sidebar-link" id="nav-admin-overview" onclick="navigateTo('admin-overview')">
+            <i data-lucide="layout-dashboard"></i> Overview
+          </span>
+        </li>
+        <li class="admin-only">
+          <span class="spa-sidebar-link" id="nav-admin-table" onclick="navigateTo('admin-table')">
+            <i data-lucide="list-todo"></i> Manage Complaints
+          </span>
+        </li>
+        <li class="admin-only">
+          <span class="spa-sidebar-link" id="nav-admin-analytics" onclick="navigateTo('admin-analytics')">
+            <i data-lucide="bar-chart-3"></i> Detailed Analytics
+          </span>
+        </li>
+      </ul>
+
+      <!-- Sidebar Footer Action (Logout) -->
+      <div class="spa-sidebar-footer admin-only">
+        <button class="btn sidebar-btn-logout" id="btnAdminLogout">
+          <i data-lucide="log-out"></i> Log Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Right Content Frame -->
+    <div class="spa-content-area">
+      
+      <!-- Top Header Bar -->
+      <header class="spa-header">
+        <div class="spa-header-left">
+          <button class="spa-menu-btn" id="spaMenuToggle" aria-label="Toggle Navigation">
+            <i data-lucide="menu"></i>
+          </button>
+          <h2 id="currentViewTitle">e-Governance Center</h2>
+        </div>
+        <div class="spa-header-right">
+          <div class="spa-date" id="spaHeaderDate">-</div>
+        </div>
+      </header>
+
+      <!-- Scrollable Views Area -->
+      <div class="spa-view-scroll-wrapper">
+        
+        <!-- ================= 1. HOME VIEW ================= -->
+        <section class="spa-view active" id="view-home">
+          <!-- Hero Section -->
+          <div class="hero-section" style="margin-top:0;">
+            <div class="hero-content">
+              <span class="hero-tag">Digital India Initiative</span>
+              <h2>Empowering Citizens Through Digital Accountability</h2>
+              <p>Submit your grievances directly to local municipal authorities. Track resolution progress in real time, view interactive analytics, and experience transparency at every step.</p>
+              <div class="hero-buttons">
+                <button onclick="navigateTo('register')" class="btn btn-primary"><i data-lucide="file-text"></i> Register a Complaint</button>
+                <button onclick="navigateTo('track')" class="btn btn-secondary"><i data-lucide="compass"></i> Track Status</button>
+              </div>
+            </div>
+            <div class="hero-graphic">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" fill="none">
+                <rect x="50" y="50" width="400" height="300" rx="20" fill="#1e293b" stroke="#3b82f6" stroke-width="4"/>
+                <rect x="50" y="50" width="400" height="40" rx="20" fill="#0f172a"/>
+                <circle cx="80" cy="70" r="6" fill="#ef4444"/>
+                <circle cx="100" cy="70" r="6" fill="#f59e0b"/>
+                <circle cx="120" cy="70" r="6" fill="#10b981"/>
+                <rect x="80" y="120" width="140" height="80" rx="8" fill="#3b82f6" fill-opacity="0.1" stroke="#3b82f6" stroke-width="2"/>
+                <circle cx="150" cy="160" r="20" fill="#3b82f6" fill-opacity="0.2"/>
+                <line x1="80" y1="220" x2="220" y2="220" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+                <line x1="80" y1="240" x2="180" y2="240" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+                <rect x="280" y="120" width="140" height="200" rx="8" fill="#10b981" fill-opacity="0.1" stroke="#10b981" stroke-width="2"/>
+                <circle cx="350" cy="180" r="30" fill="#10b981" fill-opacity="0.2"/>
+                <path d="M340 180 L347 187 L362 170" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="300" y1="240" x2="400" y2="240" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+                <line x1="300" y1="260" x2="380" y2="260" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+                <line x1="300" y1="280" x2="350" y2="280" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Services Grid -->
+          <div>
+            <h2 class="section-title">Grievance Portal Services</h2>
+            <div class="services-grid">
+              <a href="javascript:void(0)" onclick="navigateTo('register')" class="service-card">
+                <div class="service-icon"><i data-lucide="file-signature"></i></div>
+                <h3>File New Complaint</h3>
+                <p>Register complaints regarding public services including Roads, Water, Electricity, Sanitation, and Public Transport. Upload image proof directly.</p>
+                <div class="service-action">
+                  <span>Register Now</span> <i data-lucide="arrow-right"></i>
+                </div>
+              </a>
+              <a href="javascript:void(0)" onclick="navigateTo('track')" class="service-card">
+                <div class="service-icon"><i data-lucide="clock-arrow-up"></i></div>
+                <h3>Track Status</h3>
+                <p>Search using your generated Complaint ID to check progress, see assigned department notes, and monitor completion timelines.</p>
+                <div class="service-action">
+                  <span>Track Grievance</span> <i data-lucide="arrow-right"></i>
+                </div>
+              </a>
+              <a href="javascript:void(0)" onclick="navigateTo('login')" class="service-card">
+                <div class="service-icon"><i data-lucide="sliders-horizontal"></i></div>
+                <h3>Authority Dashboard</h3>
+                <p>Admin login portal for nodal officers and department engineers to review complaints, update status, and track category analytics.</p>
+                <div class="service-action">
+                  <span>Access Dashboard</span> <i data-lucide="arrow-right"></i>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Performance stats -->
+          <div class="stats-banner">
+            <h2 class="section-title">Portal Performance Metrics</h2>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="stat-number" id="home-stat-total">0</span>
+                <span class="stat-label">Total Grievances</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" id="home-stat-pending" style="color: var(--accent);">0</span>
+                <span class="stat-label">New / Under Review</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" id="home-stat-progress" style="color: var(--warning);">0</span>
+                <span class="stat-label">In Progress</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number" id="home-stat-resolved" style="color: var(--success);">0</span>
+                <span class="stat-label">Resolved cases</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Guidelines accordion -->
+          <div class="info-section">
+            <h2 class="section-title">Grievance Process Guidelines</h2>
+            <div class="faq-container">
+              <div class="faq-item">
+                <div class="faq-header">
+                  <span>How does the Smart Complaint system work?</span>
+                  <i data-lucide="chevron-down" class="faq-icon"></i>
+                </div>
+                <div class="faq-content">
+                  <div class="faq-content-inner">
+                    Once a complaint is submitted, a unique ID is automatically generated. The complaint details are logged in our e-Governance local database. The relevant municipal officer is notified to evaluate the issue and update its status from "Registered" to "Under Review", "In Progress", and finally "Resolved" once resolved on-site.
+                  </div>
+                </div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-header">
+                  <span>What documents/files can I upload?</span>
+                  <i data-lucide="chevron-down" class="faq-icon"></i>
+                </div>
+                <div class="faq-content">
+                  <div class="faq-content-inner">
+                    You can upload image evidence (JPEG/PNG) or document PDFs (up to 2MB). Visual evidence helps municipal engineers quickly identify the exact spot and severity of issues like road potholes or water leaks.
+                  </div>
+                </div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-header">
+                  <span>How long does it take to resolve a grievance?</span>
+                  <i data-lucide="chevron-down" class="faq-icon"></i>
+                </div>
+                <div class="faq-content">
+                  <div class="faq-content-inner">
+                    Resolution timelines depend on the department and severity. Standard issues like sanitation clearing take 24–48 hours, while complex road maintenance or line damage may take 3–7 business days. You can track progress in real-time.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 2. REGISTER COMPLAINT VIEW ================= -->
+        <section class="spa-view" id="view-register">
+          <div class="registration-layout">
+            <!-- Instructions panel -->
+            <div class="info-panel">
+              <h3>Citizen Instructions</h3>
+              <ul class="step-card-list">
+                <li class="step-card-item">
+                  <div class="step-number">1</div>
+                  <div class="step-desc">
+                    <h4>Contact Information</h4>
+                    <p>Enter your correct name, mobile number, and email. The mobile number is required to receive status updates.</p>
+                  </div>
+                </li>
+                <li class="step-card-item">
+                  <div class="step-number">2</div>
+                  <div class="step-desc">
+                    <h4>Category & Location</h4>
+                    <p>Select the correct department/category for faster routing. Describe the exact street, landmark, or block.</p>
+                  </div>
+                </li>
+                <li class="step-card-item">
+                  <div class="step-number">3</div>
+                  <div class="step-desc">
+                    <h4>Upload Proof</h4>
+                    <p>Provide a picture or document of the issue. Submitting visual evidence improves resolution times by 40%.</p>
+                  </div>
+                </li>
+                <li class="step-card-item">
+                  <div class="step-number">4</div>
+                  <div class="step-desc">
+                    <h4>Submit & Copy ID</h4>
+                    <p>Submit the form and copy the generated Complaint ID. Use the ID on our tracking page to check progress.</p>
+                  </div>
+                </li>
+              </ul>
+              <div class="upload-tips">
+                <h4><i data-lucide="info" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle;"></i> File Upload Tips</h4>
+                <ul>
+                  <li>Accepted formats: JPG, PNG, PDF</li>
+                  <li>Maximum size: 2 MB</li>
+                  <li>Ensure image is clear and well-lit</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Form card -->
+            <div class="form-card">
+              <h2>Submit Public Grievance</h2>
+              <p>Please fill all the required fields. Your grievance will be processed under standard e-governance guidelines.</p>
+              
+              <form id="spaComplaintForm" novalidate>
+                <div class="form-row">
+                  <div class="form-group" id="spa-group-name">
+                    <label for="spaCitizenName" class="form-label">Citizen Full Name <span>*</span></label>
+                    <input type="text" id="spaCitizenName" class="form-control" placeholder="Enter your full name" required>
+                    <span class="error-msg">Please enter your full name (at least 3 characters).</span>
+                  </div>
+                  <div class="form-group" id="spa-group-mobile">
+                    <label for="spaMobileNumber" class="form-label">Mobile Number <span>*</span></label>
+                    <input type="tel" id="spaMobileNumber" class="form-control" placeholder="10-digit mobile number" maxlength="10" required>
+                    <span class="error-msg">Please enter a valid 10-digit mobile number.</span>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group" id="spa-group-email">
+                    <label for="spaEmailAddress" class="form-label">Email Address <span>*</span></label>
+                    <input type="email" id="spaEmailAddress" class="form-control" placeholder="name@example.com" required>
+                    <span class="error-msg">Please enter a valid email address.</span>
+                  </div>
+                  <div class="form-group" id="spa-group-category">
+                    <label for="spaComplaintCategory" class="form-label">Complaint Category <span>*</span></label>
+                    <select id="spaComplaintCategory" class="form-control" required>
+                      <option value="" disabled selected>Select Category</option>
+                      <option value="Road">Road (Potholes, Repair)</option>
+                      <option value="Water Supply">Water Supply (Leakage, Pressure)</option>
+                      <option value="Electricity">Electricity (Fluctuation, Outage)</option>
+                      <option value="Sanitation">Sanitation (Garbage, Sewage)</option>
+                      <option value="Public Transport">Public Transport (Bus delays, Routes)</option>
+                      <option value="Other">Other Issues</option>
+                    </select>
+                    <span class="error-msg">Please select a complaint category.</span>
+                  </div>
+                </div>
+
+                <div class="form-group" id="spa-group-location">
+                  <label for="spaComplaintLocation" class="form-label">Complaint Location/Address <span>*</span></label>
+                  <input type="text" id="spaComplaintLocation" class="form-control" placeholder="Specific address, lane, landmark, etc." required>
+                  <span class="error-msg">Please enter the exact location of the issue.</span>
+                </div>
+
+                <div class="form-group" id="spa-group-description">
+                  <label for="spaComplaintDescription" class="form-label">Grievance Description <span>*</span></label>
+                  <textarea id="spaComplaintDescription" class="form-control" maxlength="500" placeholder="Provide full details of the problem (maximum 500 characters)..." required></textarea>
+                  <span class="char-counter" id="spaCharCounter">0 / 500</span>
+                  <span class="error-msg">Please describe your complaint in detail (minimum 15 characters).</span>
+                </div>
+
+                <!-- Drag zone -->
+                <div class="form-group">
+                  <label class="form-label">Upload Evidence / Document <span style="font-weight: normal; color: var(--text-muted);">(Optional)</span></label>
+                  <div class="upload-drag-zone" id="spaUploadZone">
+                    <div class="upload-icon"><i data-lucide="cloud-upload"></i></div>
+                    <div class="upload-text">Drag & Drop file here or <span style="color: var(--primary-light); text-decoration: underline;">Browse</span></div>
+                    <div class="upload-subtext">Supports PNG, JPG, PDF (Max 2MB)</div>
+                    <input type="file" id="spaFileEvidence" class="file-input" accept="image/*,application/pdf">
+                  </div>
+                  
+                  <div id="spaFileInfoContainer" style="display: none;">
+                    <div class="selected-file-info">
+                      <div class="file-details">
+                        <i data-lucide="file-text" id="spaFileTypeIcon"></i>
+                        <div>
+                          <div class="file-name" id="spaSelectedFileName">file.jpg</div>
+                          <div class="file-size" id="spaSelectedFileSize">0 KB</div>
+                        </div>
+                      </div>
+                      <button type="button" class="btn-remove-file" id="spaBtnRemoveFile" title="Remove File">
+                        <i data-lucide="trash-2"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="button" class="btn btn-secondary" id="spaBtnReset"><i data-lucide="rotate-ccw"></i> Reset</button>
+                  <button type="submit" class="btn btn-primary" id="spaBtnSubmit"><i data-lucide="send"></i> Submit Grievance</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 3. STATUS TRACKING VIEW ================= -->
+        <section class="spa-view" id="view-track">
+          <div class="tracker-container">
+            <!-- Search field -->
+            <div class="search-card" style="margin-top:0;">
+              <h2>Track Grievance Status</h2>
+              <p>Enter the generated Complaint ID (e.g., CMS-20260601-1049) to retrieve status history and assignment details.</p>
+              <form id="spaSearchForm" class="search-box-form">
+                <div class="search-input-wrapper">
+                  <i data-lucide="search"></i>
+                  <input type="text" id="spaSearchInput" class="search-input" placeholder="Enter Complaint ID..." required>
+                </div>
+                <button type="submit" class="btn btn-primary"><i data-lucide="arrow-right"></i> Track Status</button>
+              </form>
+            </div>
+
+            <!-- Error Banner -->
+            <div class="error-banner" id="spaErrorBanner">
+              <i data-lucide="alert-triangle"></i>
+              <div>
+                <strong style="display: block;">Invalid Complaint ID</strong>
+                <span style="font-size: 0.85rem;">No registered complaint was found matching this ID. Please verify the ID format and try again.</span>
+              </div>
+            </div>
+
+            <!-- Tracking Details -->
+            <div class="track-results" id="spaTrackResults">
+              <div class="progress-stepper-card">
+                <div class="stepper-header">
+                  <h3>Grievance Status Tracker</h3>
+                  <span class="current-status-tag" id="spaStatusBadge">Registered</span>
+                </div>
+                
+                <div class="stepper-bar-container">
+                  <div class="stepper-progress-line">
+                    <div class="stepper-progress-fill" id="spaProgressFill"></div>
+                  </div>
+                  
+                  <div class="step-node" id="spa-step-registered">
+                    <div class="step-circle">1</div>
+                    <span class="step-label">Registered</span>
+                  </div>
+                  <div class="step-node" id="spa-step-under-review">
+                    <div class="step-circle">2</div>
+                    <span class="step-label">Under Review</span>
+                  </div>
+                  <div class="step-node" id="spa-step-in-progress">
+                    <div class="step-circle">3</div>
+                    <span class="step-label">In Progress</span>
+                  </div>
+                  <div class="step-node" id="spa-step-resolved">
+                    <div class="step-circle">4</div>
+                    <span class="step-label">Resolved</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Info Grid -->
+              <div class="detail-grid">
+                <div class="info-details-card">
+                  <h3 class="card-title"><i data-lucide="file-text"></i> Complaint Details</h3>
+                  <div class="details-list">
+                    <div class="detail-row">
+                      <span class="detail-label">Complaint ID</span>
+                      <span class="detail-val" id="spa-det-id" style="font-weight: 700; font-family: monospace; font-size: 0.95rem;">-</span>
+                    </div>
+                    <div class="detail-row">
+                      <span class="detail-label">Citizen Name</span>
+                      <span class="detail-val" id="spa-det-name">-</span>
+                    </div>
+                    <div class="detail-row">
+                      <span class="detail-label">Category</span>
+                      <span class="detail-val" id="spa-det-category">-</span>
+                    </div>
+                    <div class="detail-row">
+                      <span class="detail-label">Date Submitted</span>
+                      <span class="detail-val" id="spa-det-date">-</span>
+                    </div>
+                    <div class="detail-row">
+                      <span class="detail-label">Location</span>
+                      <span class="detail-val" id="spa-det-location">-</span>
+                    </div>
+                    <div class="detail-row">
+                      <span class="detail-label">Description</span>
+                      <span class="detail-val" id="spa-det-description">-</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="evidence-card">
+                  <h3 class="card-title"><i data-lucide="paperclip"></i> Attachment</h3>
+                  <div class="evidence-container" id="spaEvidenceContainer">
+                    <!-- Dynamic -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- History timeline -->
+              <div class="timeline-card">
+                <h3 class="card-title"><i data-lucide="history"></i> Action & Update History</h3>
+                <div class="timeline-list" id="spaTimelineList">
+                  <!-- Dynamic -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 4. ADMIN LOGIN VIEW ================= -->
+        <section class="spa-view" id="view-login">
+          <div style="display: flex; align-items: center; justify-content: center; padding: 40px 0;">
+            <div style="width: 100%; max-width: 400px; animation: fadeIn 0.4s ease;">
+              
+              <!-- Login Card -->
+              <div class="login-card" style="box-shadow: var(--shadow-lg);">
+                <div class="login-logo">
+                  <div class="login-logo-icon">SC</div>
+                  <div>
+                    <h2 style="color:var(--primary-dark);">Authority Portal</h2>
+                    <p>Nodal Officer Sign-In</p>
+                  </div>
+                </div>
+                
+                <div class="error-alert" id="spaLoginErrorAlert">
+                  <i data-lucide="alert-circle" style="width: 16px; height: 16px; flex-shrink: 0;"></i>
+                  <span>Invalid credentials. Try: admin / admin123</span>
+                </div>
+                
+                <form id="spaLoginForm">
+                  <div class="form-group" style="margin-bottom:20px;">
+                    <label class="form-label" for="spaUsername" style="display:block; margin-bottom:6px; font-size:0.85rem; font-weight:600;">Username</label>
+                    <div class="input-wrapper" style="position:relative;">
+                      <i data-lucide="user" style="position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--text-muted); width:16px; height:16px;"></i>
+                      <input type="text" id="spaUsername" class="form-control" style="padding-left:40px;" placeholder="Enter username" required autocomplete="username">
+                    </div>
+                  </div>
+                  
+                  <div class="form-group" style="margin-bottom:20px;">
+                    <label class="form-label" for="spaPassword" style="display:block; margin-bottom:6px; font-size:0.85rem; font-weight:600;">Password</label>
+                    <div class="input-wrapper" style="position:relative;">
+                      <i data-lucide="lock" style="position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--text-muted); width:16px; height:16px;"></i>
+                      <input type="password" id="spaPassword" class="form-control" style="padding-left:40px;" placeholder="Enter password" required autocomplete="current-password">
+                    </div>
+                  </div>
+                  
+                  <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">
+                    <i data-lucide="log-in"></i> Authenticate
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 5. ADMIN OVERVIEW VIEW ================= -->
+        <section class="spa-view" id="view-admin-overview">
+          
+          <!-- KPI Metrics -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-info">
+                <h3>Total Complaints</h3>
+                <span class="metric-number" id="admin-metric-total">0</span>
+              </div>
+              <div class="metric-icon m-total"><i data-lucide="folder"></i></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-info">
+                <h3>Pending (New)</h3>
+                <span class="metric-number" id="admin-metric-pending">0</span>
+              </div>
+              <div class="metric-icon m-pending"><i data-lucide="file-warning"></i></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-info">
+                <h3>In Progress</h3>
+                <span class="metric-number" id="admin-metric-progress">0</span>
+              </div>
+              <div class="metric-icon m-progress"><i data-lucide="settings"></i></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-info">
+                <h3>Resolved</h3>
+                <span class="metric-number" id="admin-metric-resolved">0</span>
+              </div>
+              <div class="metric-icon m-resolved"><i data-lucide="check-circle-2"></i></div>
+            </div>
+          </div>
+
+          <!-- Quick Charts -->
+          <div class="charts-row">
+            <div class="chart-card">
+              <h3>Category-wise Distribution</h3>
+              <div class="chart-wrapper">
+                <canvas id="spaOverviewCategoryChart"></canvas>
+              </div>
+            </div>
+            <div class="chart-card">
+              <h3>Status Ratio</h3>
+              <div class="chart-wrapper">
+                <canvas id="spaOverviewStatusChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Submissions -->
+          <div class="table-card">
+            <div style="padding: 20px; border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center;">
+              <h3 style="font-family: var(--font-display); font-size: 1.1rem; color: var(--primary-dark); font-weight:700;">Recent Submissions</h3>
+              <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="navigateTo('admin-table')">View All</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table-complaints">
+                <thead>
+                  <tr>
+                    <th>Complaint ID</th>
+                    <th>Citizen</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="spaRecentComplaintsBody">
+                  <!-- Dynamic -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 6. ADMIN MANAGE VIEW ================= -->
+        <section class="spa-view" id="view-admin-table">
+          <!-- Filter bar -->
+          <div class="toolbar-card" style="margin-top:0;">
+            <div class="search-field">
+              <i data-lucide="search"></i>
+              <input type="text" id="spaAdminSearchInput" class="form-control" placeholder="Search by ID, Citizen Name, or Location...">
+            </div>
+            <div class="filter-dropdown">
+              <select id="spaFilterCategory" class="form-control">
+                <option value="">All Categories</option>
+                <option value="Road">Road</option>
+                <option value="Water Supply">Water Supply</option>
+                <option value="Electricity">Electricity</option>
+                <option value="Sanitation">Sanitation</option>
+                <option value="Public Transport">Public Transport</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="filter-dropdown">
+              <select id="spaFilterStatus" class="form-control">
+                <option value="">All Statuses</option>
+                <option value="Registered">Registered</option>
+                <option value="Under Review">Under Review</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="table-card">
+            <div class="table-responsive">
+              <table class="table-complaints">
+                <thead>
+                  <tr>
+                    <th>Complaint ID</th>
+                    <th>Citizen</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="spaAdminTableBody">
+                  <!-- Dynamic -->
+                </tbody>
+              </table>
+            </div>
+            <div id="spaEmptyTableState" class="empty-table-state" style="display: none;">
+              <i data-lucide="folder-search"></i>
+              <h3>No complaints found</h3>
+              <p>Try adjusting your search criteria or filter selections.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 7. ADMIN ANALYTICS VIEW ================= -->
+        <section class="spa-view" id="view-admin-analytics">
+          <div class="charts-row" style="grid-template-columns: 1fr 1fr;">
+            <div class="chart-card">
+              <h3>Detailed Category Statistics</h3>
+              <div class="chart-wrapper" style="height: 320px;">
+                <canvas id="spaDetailedCategoryChart"></canvas>
+              </div>
+            </div>
+            <div class="chart-card">
+              <h3>Status Completion Progress</h3>
+              <div class="chart-wrapper" style="height: 320px;">
+                <canvas id="spaDetailedStatusChart"></canvas>
+              </div>
+            </div>
+          </div>
+          
+          <div class="chart-card" style="margin-top:20px;">
+            <h3>Key Insights & Performance summary</h3>
+            <div style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">
+              <p style="margin-bottom: 15px;">• <strong>Road Repair</strong> and <strong>Water Supply</strong> categories historically constitute over 50% of the total public grievances logged.</p>
+              <p style="margin-bottom: 15px;">• The average turnaround resolution time is currently <strong>3.4 days</strong>. Public Transport delays are addressed within 48 hours.</p>
+              <p>• Over <strong>85%</strong> of the resolved complaints are backed by photographic field uploads, which are audited by department engineers post-completion.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Central Toast Notifications Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ================= COMMON MODALS ================= -->
+
+  <!-- Citizen Registration Success Modal Overlay -->
+  <div class="modal-overlay" id="spaSuccessModalOverlay">
+    <div class="success-modal">
+      <div class="success-icon-badge">
+        <i data-lucide="check-circle-2"></i>
+      </div>
+      <h3>Grievance Submitted!</h3>
+      <p>Your complaint has been successfully registered. The administrative department will review it shortly.</p>
+      
+      <div class="complaint-id-box">
+        <div>
+          <span style="font-size: 0.8rem; color: var(--text-muted); display: block; text-align: left; font-weight: 600;">COMPLAINT ID</span>
+          <span class="generated-id" id="spaModalComplaintId">CMS-2026-12345</span>
+        </div>
+        <button class="btn-copy" id="spaBtnCopyId" title="Copy ID">
+          <i data-lucide="copy"></i>
+        </button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="spaBtnModalTrack"><i data-lucide="search"></i> Track Status Now</button>
+        <button class="btn btn-secondary" id="spaBtnModalClose"><i data-lucide="plus-circle"></i> File Another Complaint</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Action Sheet Details Modal Overlay -->
+  <div class="admin-modal-overlay" id="spaDetailsModalOverlay">
+    <div class="admin-modal">
+      <div class="modal-header">
+        <h3>Grievance Action Sheet</h3>
+        <button class="btn-close-modal" id="spaBtnCloseModal" title="Close Sheet">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-grid">
+          
+          <!-- Metadata -->
+          <div>
+            <h4 class="modal-section-title">Grievance Metadata</h4>
+            <div class="modal-info-list">
+              <div class="modal-info-row">
+                <span class="modal-info-label">Complaint ID</span>
+                <span class="modal-info-val" id="spa-modal-id" style="font-weight: 700; font-family: monospace;">-</span>
+              </div>
+              <div class="modal-info-row">
+                <span class="modal-info-label">Citizen Name</span>
+                <span class="modal-info-val" id="spa-modal-name">-</span>
+              </div>
+              <div class="modal-info-row">
+                <span class="modal-info-label">Mobile Number</span>
+                <span class="modal-info-val" id="spa-modal-mobile">-</span>
+              </div>
+              <div class="modal-info-row">
+                <span class="modal-info-label">Email Address</span>
+                <span class="modal-info-val" id="spa-modal-email">-</span>
+              </div>
+              <div class="modal-info-row">
+                <span class="modal-info-label">Date Submitted</span>
+                <span class="modal-info-val" id="spa-modal-date">-</span>
+              </div>
+              <div class="modal-info-row">
+                <span class="modal-info-label">Category</span>
+                <span class="modal-info-val" id="spa-modal-category">-</span>
+              </div>
+              <div class="modal-info-row">
+                <span class="modal-info-label">Location</span>
+                <span class="modal-info-val" id="spa-modal-location">-</span>
+              </div>
+              <div class="modal-info-row" style="flex-direction: column; gap: 6px;">
+                <span class="modal-info-label">Full Description</span>
+                <span class="modal-info-val" id="spa-modal-description" style="background: var(--bg-main); padding: 12px; border-radius: var(--radius-sm); border:1px solid var(--border-color); width:100%;"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Attachments & Status Action Form -->
+          <div>
+            <h4 class="modal-section-title">Visual Evidence</h4>
+            <div id="spaModalEvidenceContainer" style="margin-bottom: 25px;">
+              <!-- Dynamic -->
+            </div>
+
+            <h4 class="modal-section-title">Department Action</h4>
+            <form id="spaStatusUpdateForm" class="update-status-panel">
+              <div class="form-group" style="margin-bottom: 15px;">
+                <label class="form-label" for="spaUpdateStatusSelect">Assign Status</label>
+                <select id="spaUpdateStatusSelect" class="form-control" required>
+                  <option value="Registered">Registered</option>
+                  <option value="Under Review">Under Review</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </div>
+              
+              <div class="form-group" style="margin-bottom: 20px;">
+                <label class="form-label" for="spaUpdateRemarks">Officer Action Remarks</label>
+                <textarea id="spaUpdateRemarks" class="form-control" style="min-height: 80px; font-size: 0.85rem;" placeholder="State comments, inspections details or resolution summary..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <i data-lucide="save"></i> Save Status Update
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
